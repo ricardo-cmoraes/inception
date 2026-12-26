@@ -20,7 +20,7 @@ start:
 build-maria-container:
 	docker rm -f mariadb_teste
 	docker build -t mariadb:teste srcs/requirements/mariadb
-	dokcer image ls
+	docker image ls
 
 run-maria-container:
 	docker run -d --name mariadb_teste \
@@ -29,8 +29,7 @@ run-maria-container:
   	-e DB_USER=wpuser \
   	-e DB_PASSWORD=wppass \
   	mariadb:teste
-
-	dokcer ps -a
+	docker ps -a
 
 clean: down
 	docker system prune -af
