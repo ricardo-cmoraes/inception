@@ -3,7 +3,7 @@ set -e
 
 cd /var/www/html
 
-if [ ! -f wp-config.php ]: then
+if [ ! -f wp-config.php ]; then
 	echo "Waiting for MariaDB connections..."
 	while ! mariadb-admin ping -h"${DB_HOST}" -u"${DB_USER}" -p"${DB_PASSWORD}" --silent; do
 		sleep 2
@@ -31,8 +31,8 @@ if [ ! -f wp-config.php ]: then
 		--allow-root
 		
 	echo "Creating the second user..."
-	wp user create "${WP_USER}" "${WP_USER_EMAIL}"\
-		--role-author \
+	wp user create "${WP_USER}" "${WP_USER_EMAIL}" \
+		--role=author \
 		--user_pass="${WP_USER_PASSWORD}" \
 		--allow-root
 
