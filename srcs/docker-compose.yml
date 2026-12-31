@@ -10,6 +10,9 @@ services:
       networks: 
         - inception
       restart: always
+      secrets:
+        - db_root_password
+        - db_password
 
     wordpress:
       build: ./requirements/wordpress
@@ -22,6 +25,10 @@ services:
       depends_on:
         - mariadb
       restart: always
+      secrets:
+       - db_password
+       - wp_admin_password
+       - wp_user_password
 
     nginx:
       build: ./requirements/nginx
@@ -53,3 +60,13 @@ volumes:
 networks:
   inception:
     driver: bridge
+
+secrets:
+  db_root_password:
+    file: ../secrets/db_root_password.txt
+  db_passwor:
+    file: ../secrets/db_password.txt
+  wp_admin_passwor:
+    file: ../secrets/wp_admin_password.txt
+  wp_user_passwor:
+    file: ../secrets/wp_user_password.txt
