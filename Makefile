@@ -33,12 +33,20 @@ run-maria-container:
 
 cp-secrets:
 	cp secrets/db_password.txt.example secrets/db_password.txt
+	cp secrets/db_root_password.txt.example secrets/db_root_password.txt
+	cp secrets/wp_admin_password.txt.example secrets/wp_admin_password.txt
+	cp secrets/wp_user_password.txt.example secrets/wp_user_password.txt
+
+clean-secrets:
+	rm secrets/db_password.txt
+	rm secrets/db_root_password.txt
+	rm secrets/wp_admin_password.txt
+	rm secrets/wp_user_password.txt
+
 
 clean: down
 	docker system prune -af
 
-clean-setup:
-	rm secrets/db_password.txt
 
 fclean:
 	$(COMPOSE) down -v --rmi all

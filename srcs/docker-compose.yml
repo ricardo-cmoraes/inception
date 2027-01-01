@@ -11,8 +11,8 @@ services:
         - inception
       restart: always
       secrets:
-        - db_root_password
         - db_password
+        - db_root_password
 
     wordpress:
       build: ./requirements/wordpress
@@ -62,10 +62,10 @@ networks:
     driver: bridge
 
 secrets:
-  db_root_password:
-    file: ../secrets/db_root_password.txt
   db_passwor:
     file: ../secrets/db_password.txt
+  db_root_password:
+    file: ../secrets/db_root_password.txt
   wp_admin_passwor:
     file: ../secrets/wp_admin_password.txt
   wp_user_passwor:
