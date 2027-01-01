@@ -1,3 +1,5 @@
 srcs/.env
 secrets/*.txt
 en.subject.pdf
+.env
+.DS_Store
