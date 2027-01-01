@@ -31,8 +31,14 @@ run-maria-container:
   	mariadb:teste
 	docker ps -a
 
+cp-secrets:
+	cp secrets/db_password.txt.example secrets/db_password.txt
+
 clean: down
 	docker system prune -af
+
+clean-setup:
+	rm secrets/db_password.txt
 
 fclean:
 	$(COMPOSE) down -v --rmi all
